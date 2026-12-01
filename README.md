@@ -675,3 +675,9 @@ INSTRUMENTS  1 : N  HOLDINGS
 8. WATCHLIST
 9. WATCHLIST_INST
 ```
+
+## Application Preview
+
+The Trading System provides a web-based interface for placing and managing trading orders.
+
+![Trading System Application](Trading%20System%20Application.jpeg)
