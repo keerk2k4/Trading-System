@@ -680,4 +680,4 @@ INSTRUMENTS  1 : N  HOLDINGS
 
 The Trading System provides a web-based interface for placing and managing trading orders.
 
-![Trading System Application](Trading%20System%20Application.jpeg)
+![Trading System Application](trading-system-application.jpeg)
