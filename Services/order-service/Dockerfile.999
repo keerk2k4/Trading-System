@@ -1,0 +1,47 @@
+#   docker build -f Services/order-service/Dockerfile -t order-service .
+#   docker run --env-file Services/order-service/.env -p 8081:8081 order-service
+
+# ---------- Build stage ----------
+FROM maven:3.9-eclipse-temurin-21 AS builder
+
+WORKDIR /workspace
+
+# Shared domain engine, installed into the local Maven repo (same step as executor-service)
+COPY Services/shared-libs/domain-engine/pom.xml domain-engine/pom.xml
+RUN mvn -B -f domain-engine/pom.xml dependency:go-offline
+
+COPY Services/shared-libs/domain-engine/src domain-engine/src
+RUN mvn -B -f domain-engine/pom.xml clean install -Dmaven.test.skip=true
+
+# Order service
+COPY Services/order-service/pom.xml order-service/pom.xml
+RUN mvn -B -f order-service/pom.xml dependency:go-offline
+
+COPY Services/order-service/src order-service/src
+RUN mvn -B -f order-service/pom.xml clean package -Dmaven.test.skip=true
+
+# ---------- Runtime stage ----------
+FROM eclipse-temurin:21-jre
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3 python-is-python3 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app/Services/order-service
+
+COPY --from=builder /workspace/order-service/target/spring-boot-app-1.jar app.jar
+COPY Services/advisor-service/src /app/Services/advisor-service/src
+COPY Frontend/frontend-app/public/candles /app/Frontend/frontend-app/public/candles
+
+RUN touch .env
+
+ENV ADVISOR_PYTHON=python3 \
+    ADVISOR_SOURCE_DIR=/app/Services/advisor-service/src \
+    ADVISOR_CANDLES_DIR=/app/Frontend/frontend-app/public/candles \
+    ADVISOR_TIMEOUT=PT20S
+
+USER ubuntu
+
+EXPOSE 8081
+
+ENTRYPOINT ["java", "-jar", "app.jar"]

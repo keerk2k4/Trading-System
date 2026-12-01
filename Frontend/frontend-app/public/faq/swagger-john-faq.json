@@ -1,0 +1,806 @@
+{
+  "bot": {
+    "name": "Swagger John",
+    "tagline": "S.W.A.G help desk",
+    "greeting": "Howdy, I'm Swagger John. Ask me anything about S.W.A.G: signing up, verification, orders, your portfolio, alerts, strategies or the advisor.",
+    "fallback": "I don't have an answer for that one yet. Try asking in different words, or pick one of these:",
+    "suggestions": [
+      "How do I create an account?",
+      "Why can't I place orders yet?",
+      "What is the difference between a limit and a market order?",
+      "What is the difference between positions and holdings?",
+      "How do I set a price alert?"
+    ]
+  },
+  "smallTalk": [
+    {
+      "keywords": ["hi", "hello", "hey", "howdy", "yo", "good morning", "good evening", "good afternoon"],
+      "answer": "Howdy! What would you like to know about S.W.A.G?"
+    },
+    {
+      "keywords": ["thanks", "thank you", "thx", "cheers", "great", "awesome", "perfect"],
+      "answer": "Any time, partner. Ask me something else whenever you like."
+    },
+    {
+      "keywords": ["bye", "goodbye", "see you", "later"],
+      "answer": "So long! I'll be right here in the corner if you need me."
+    },
+    {
+      "keywords": ["who are you", "your name", "what are you", "what can you do", "help"],
+      "answer": "I'm Swagger John, the S.W.A.G FAQ bot. I answer common questions about the application. I can't see your account or place trades for you, but I can tell you how everything works."
+    }
+  ],
+  "categories": [
+    { "id": "general", "label": "About S.W.A.G" },
+    { "id": "account", "label": "Account and sign-in" },
+    { "id": "kyc", "label": "Identity verification" },
+    { "id": "funds", "label": "Funds" },
+    { "id": "orders", "label": "Orders" },
+    { "id": "portfolio", "label": "Portfolio" },
+    { "id": "watchlist", "label": "Watchlists" },
+    { "id": "alerts", "label": "Price alerts" },
+    { "id": "strategies", "label": "Strategies" },
+    { "id": "advisor", "label": "Advisor" },
+    { "id": "notifications", "label": "Notifications and settings" },
+    { "id": "admin", "label": "Administration" },
+    { "id": "errors", "label": "Errors" },
+    { "id": "platform", "label": "How it is built" }
+  ],
+  "faqs": [
+    {
+      "id": "what-is-swag",
+      "category": "general",
+      "question": "What is S.W.A.G?",
+      "keywords": ["swag", "what is this", "about", "application", "platform", "what does it do", "stocks wealth assets growth"],
+      "answer": "S.W.A.G (Stocks, Wealth, Assets and Growth) is a trading platform. You register, verify your identity, add funds, then buy and sell stocks with limit or market orders. You can track your portfolio, keep watchlists, set price alerts, automate trades with strategies and get advice on your holdings."
+    },
+    {
+      "id": "getting-started",
+      "category": "general",
+      "question": "How do I get started?",
+      "keywords": ["get started", "getting started", "first steps", "begin", "start trading", "new user", "onboarding"],
+      "answer": "1) Create an account and verify your email with the one-time code. 2) Sign in. 3) Submit your identity verification (date of birth and one ID document). 4) Wait for an administrator to approve it. 5) Deposit money on the Funds page. 6) Place your first order.",
+      "link": { "label": "Create an account", "route": "/register" }
+    },
+    {
+      "id": "pages",
+      "category": "general",
+      "question": "What pages are in the app?",
+      "keywords": ["pages", "menu", "navigation", "sidebar", "features", "screens", "where is"],
+      "answer": "The sidebar has Dashboard, Portfolio, Positions, Holdings, Watchlist, Price alerts, Place order, Orders, Strategies, Advisor and Verification. The bell in the top bar opens Notifications, and the menu under your name has Settings, Manage funds and Sign out. Collapse the sidebar with its arrow button; on a phone it sits behind the menu button."
+    },
+    {
+      "id": "dark-mode",
+      "category": "general",
+      "question": "How do I switch to dark mode?",
+      "keywords": ["dark mode", "light mode", "theme", "dark theme", "colour", "color", "night mode"],
+      "answer": "Use the sun/moon button in the top bar to switch between light and dark. Until you pick one, the app follows your device's colour scheme. Your choice is remembered on this browser."
+    },
+    {
+      "id": "register",
+      "category": "account",
+      "question": "How do I create an account?",
+      "keywords": ["register", "registration", "sign up", "signup", "create account", "new account", "open account"],
+      "answer": "Go to Create account. Enter a username, your email, first and last name, phone number and a password. Press Send OTP, type the 6-digit code from the email and press Verify. Then press Create account and sign in with your new username and password.",
+      "link": { "label": "Create account", "route": "/register" }
+    },
+    {
+      "id": "username-rules",
+      "category": "account",
+      "question": "What are the username rules?",
+      "keywords": ["username", "username rules", "user name", "username taken", "valid username"],
+      "answer": "A username is 3 to 64 characters and may contain letters, numbers, dots, dashes and underscores. It must not already be taken; if it is, you'll be asked to choose another."
+    },
+    {
+      "id": "password-rules",
+      "category": "account",
+      "question": "What are the password requirements?",
+      "keywords": ["password", "password rules", "password requirements", "password length", "strong password"],
+      "answer": "Passwords must be at least 12 characters and at most 128. You type it twice when registering, and both must match. Use the eye button to show or hide what you typed."
+    },
+    {
+      "id": "phone-format",
+      "category": "account",
+      "question": "What phone number format is accepted?",
+      "keywords": ["phone", "phone number", "mobile", "international format", "phone taken"],
+      "answer": "Use international format: an optional +, then 8 to 15 digits starting with 1-9 (for example +919876543210). Each phone number can belong to only one account."
+    },
+    {
+      "id": "email-otp",
+      "category": "account",
+      "question": "How does email verification (OTP) work?",
+      "keywords": ["otp", "verification code", "one time code", "email code", "verify email", "code", "resend"],
+      "answer": "Press Send OTP and we email a 6-digit code. It expires in 10 minutes. You can resend after 60 seconds. After 5 wrong tries the code stops working and you need a new one. Once verified, you have 30 minutes to finish the form. Changing the email address restarts verification."
+    },
+    {
+      "id": "otp-not-received",
+      "category": "account",
+      "question": "I didn't get the verification code. What should I do?",
+      "keywords": ["no code", "no otp", "didn't get", "did not get", "didn't receive", "not received", "otp not received", "never arrived", "never got", "missing email", "code not arriving", "spam"],
+      "answer": "Check your spam folder and make sure the email address is spelled correctly. Wait for the resend timer (60 seconds), then press Resend OTP. If the code expired (10 minutes) or you hit 5 wrong attempts, request a fresh one."
+    },
+    {
+      "id": "sign-in",
+      "category": "account",
+      "question": "How do I sign in?",
+      "keywords": ["sign in", "login", "log in", "signin", "logon"],
+      "answer": "Open the Sign in page and enter your username and password. If your identity verification is approved you go straight to the Dashboard; otherwise you land on the Verification page.",
+      "link": { "label": "Sign in", "route": "/login" }
+    },
+    {
+      "id": "login-failed",
+      "category": "account",
+      "question": "Why does it say incorrect username or password?",
+      "keywords": ["incorrect password", "wrong password", "can't log in", "cannot login", "login failed", "sign in failed", "locked out", "too many attempts", "throttled"],
+      "answer": "For security the message never says which of the two was wrong. Check both and try again. After 5 failed attempts for a username, sign-in is paused for 15 minutes. If you've forgotten your password, use Forgot password."
+    },
+    {
+      "id": "forgot-password",
+      "category": "account",
+      "question": "How do I reset my password?",
+      "keywords": ["forgot password", "reset password", "change password", "lost password", "recover account"],
+      "answer": "On the Sign in page choose Forgot password. Enter your username, and a 6-digit code goes to the email you registered with (valid 10 minutes). Enter the code, then choose a new password of at least 12 characters.",
+      "link": { "label": "Reset password", "route": "/forgot-password" }
+    },
+    {
+      "id": "session-expired",
+      "category": "account",
+      "question": "Why was I signed out automatically?",
+      "keywords": ["automatically", "unexpectedly", "session expired", "session", "kicked", "timeout", "expired", "keeps logging me off"],
+      "answer": "Your access token lasts 15 minutes and is renewed automatically in the background, so normally you stay signed in. You're sent back to Sign in if renewal fails, if you signed out elsewhere, or if an administrator blocked or closed your account."
+    },
+    {
+      "id": "sign-out",
+      "category": "account",
+      "question": "How do I sign out?",
+      "keywords": ["sign out", "log out", "logout", "signout"],
+      "answer": "Click your name in the top-right corner and choose Sign out."
+    },
+    {
+      "id": "account-status",
+      "category": "account",
+      "question": "What do the account statuses mean?",
+      "keywords": ["account status", "active", "suspended", "blocked", "closed", "account blocked", "account suspended"],
+      "answer": "ACTIVE: everything works. SUSPENDED: you can sign in and view your account, but every order is refused. BLOCKED: you're signed out and can't sign in until an administrator reactivates you. CLOSED: the account is shut for good and can't be reopened. You're emailed the reason whenever an administrator changes your status."
+    },
+    {
+      "id": "suspended",
+      "category": "account",
+      "question": "My account is suspended. What can I do?",
+      "keywords": ["suspended", "account suspended", "orders refused", "can't trade", "acc-403"],
+      "answer": "While suspended you can still sign in and see your portfolio, but orders are refused. The reason was emailed to you. Contact support to have the account reactivated."
+    },
+    {
+      "id": "kyc-what",
+      "category": "kyc",
+      "question": "What is identity verification (KYC)?",
+      "keywords": ["kyc", "identity verification", "verification", "know your customer", "verify identity", "id check"],
+      "answer": "Before you can trade, we confirm who you are. You submit your date of birth and one identity document on the Verification page, then an administrator reviews it. Once it is approved, the Dashboard and the trading pages unlock.",
+      "link": { "label": "Open Verification", "route": "/kyc-submission" }
+    },
+    {
+      "id": "kyc-documents",
+      "category": "kyc",
+      "question": "Which documents are accepted for verification?",
+      "keywords": ["documents", "document type", "passport", "aadhar", "aadhaar", "pan", "pan card", "driver licence", "driving license", "id document"],
+      "answer": "Passport, Aadhar, Driver licence or PAN card. Choose the type and enter the document number. A document can be registered to only one account."
+    },
+    {
+      "id": "kyc-age",
+      "category": "kyc",
+      "question": "Is there a minimum age?",
+      "keywords": ["age", "minimum age", "18", "date of birth", "dob", "too young", "underage"],
+      "answer": "Yes. You must be at least 18 years old, and the date of birth can't be in the future."
+    },
+    {
+      "id": "kyc-locked",
+      "category": "kyc",
+      "question": "Why can't I place orders or see the dashboard yet?",
+      "keywords": ["can't place orders", "locked", "dashboard locked", "can't trade", "redirected to verification", "pending", "not approved", "waiting"],
+      "answer": "Trading pages open only after an administrator approves your identity verification. Until then you're sent to the Verification page, which shows where your request is: submitted, under review, or approved."
+    },
+    {
+      "id": "kyc-time",
+      "category": "kyc",
+      "question": "How long does verification take?",
+      "keywords": ["how long", "approval time", "kyc time", "review time", "when approved"],
+      "answer": "It depends on when an administrator reviews the queue. You'll get an email when you submit, and another when it is approved or rejected."
+    },
+    {
+      "id": "kyc-rejected",
+      "category": "kyc",
+      "question": "My verification was rejected. What now?",
+      "keywords": ["rejected", "kyc rejected", "verification rejected", "denied", "resubmit"],
+      "answer": "The Verification page shows the administrator's reason, and it is in your email too. Correct your details and press Update submission to send it for review again."
+    },
+    {
+      "id": "kyc-update",
+      "category": "kyc",
+      "question": "Can I change my verification details after submitting?",
+      "keywords": ["update kyc", "edit kyc", "change details", "update submission", "wrong document number"],
+      "answer": "Yes. Open the Verification page, edit the date of birth or document, and press Update submission. It goes back for review."
+    },
+    {
+      "id": "deposit",
+      "category": "funds",
+      "question": "How do I add money to my account?",
+      "keywords": ["deposit", "add money", "add funds", "top up", "fund account", "load money"],
+      "answer": "Click your name in the top bar and choose Manage funds. Enter an amount (up to 2 decimal places) and press Deposit. Money moves from your linked bank account to your trading account, and the page shows your balance after the action.",
+      "link": { "label": "Manage funds", "route": "/funds" }
+    },
+    {
+      "id": "withdraw",
+      "category": "funds",
+      "question": "How do I withdraw money?",
+      "keywords": ["withdraw", "withdrawal", "take money out", "cash out", "transfer to bank"],
+      "answer": "On Manage funds, enter an amount and press Withdraw. You can't withdraw more than your available cash.",
+      "link": { "label": "Manage funds", "route": "/funds" }
+    },
+    {
+      "id": "available-cash",
+      "category": "funds",
+      "question": "What is available cash?",
+      "keywords": ["available cash", "balance", "cash balance", "buying power", "how much money"],
+      "answer": "Available cash is the money in your trading account you can spend on buy orders or withdraw. Buying reduces it when the order fills; selling adds the proceeds. It's shown on the Dashboard, Portfolio and Funds pages."
+    },
+    {
+      "id": "place-order",
+      "category": "orders",
+      "question": "How do I place an order?",
+      "keywords": ["place order", "buy", "sell", "buy stock", "sell stock", "trade", "order ticket", "purchase"],
+      "answer": "Open Place order. Choose Buy or Sell, search for a stock by name or symbol (for example Apple or AAPL), pick Limit or Market, enter a whole-number quantity and, for a limit order, a limit price. The Summary panel shows the estimated value. Press the Place order button to submit.",
+      "link": { "label": "Place order", "route": "/orders/new" }
+    },
+    {
+      "id": "limit-vs-market",
+      "category": "orders",
+      "question": "What is the difference between a limit and a market order?",
+      "keywords": ["limit order", "market order", "limit vs market", "order type", "difference", "limit", "market"],
+      "answer": "A market order fills immediately at the live price (buys at the ask, sells at the bid) and can't be cancelled or changed. A limit order waits about 15 seconds before it is checked, so you can update or cancel it in the meantime. It then fills at the live price only if that price is at or better than your limit; otherwise it is rejected."
+    },
+    {
+      "id": "limit-rejected",
+      "category": "orders",
+      "question": "Why was my limit order rejected?",
+      "keywords": ["order rejected", "rejected", "limit rejected", "didn't fill", "not filled", "why rejected"],
+      "answer": "When a limit order is checked, a buy fills only if your limit is at or above the current ask, and a sell fills only if your limit is at or below the current bid. If the market price moved past your limit, the order is rejected. An order can also be rejected if no live quote was available."
+    },
+    {
+      "id": "fill-price",
+      "category": "orders",
+      "question": "At what price does my order fill?",
+      "keywords": ["fill price", "execution price", "what price", "price paid", "ask", "bid", "spread"],
+      "answer": "Orders always fill at the live quote: buys at the ask price and sells at the bid price. For a limit order that means you can get a better price than your limit, never a worse one."
+    },
+    {
+      "id": "order-statuses",
+      "category": "orders",
+      "question": "What do the order statuses mean?",
+      "keywords": ["order status", "new", "filled", "cancelled", "rejected", "status"],
+      "answer": "NEW: submitted and waiting to execute (limit orders stay here about 15 seconds). FILLED: executed; positions update at once and holdings follow after about 15 seconds. REJECTED: not executed, for example the price moved past your limit. CANCELLED: cancelled by you or the system."
+    },
+    {
+      "id": "cancel-order",
+      "category": "orders",
+      "question": "How do I cancel or change an order?",
+      "keywords": ["cancel order", "modify order", "update order", "change order", "edit order", "amend"],
+      "answer": "Open Orders and select an order that is still NEW. Choose Update to change the quantity, the limit price or both, or Cancel order to cancel it. You'll be asked to confirm. Only limit orders can be changed, because market orders fill immediately.",
+      "link": { "label": "Open Orders", "route": "/orders/history" }
+    },
+    {
+      "id": "order-history",
+      "category": "orders",
+      "question": "Where can I see my past orders?",
+      "keywords": ["order history", "past orders", "orders", "order blotter", "my orders", "trade history"],
+      "answer": "The Orders page lists every order on your account, newest first, with its status, fill price and realised P&L. You can filter it by status.",
+      "link": { "label": "Open Orders", "route": "/orders/history" }
+    },
+    {
+      "id": "order-limits",
+      "category": "orders",
+      "question": "What quantity and price can I enter?",
+      "keywords": ["quantity", "fractional", "decimal", "whole number", "minimum quantity", "price decimals"],
+      "answer": "Quantity must be a whole number greater than zero (no fractional shares). A limit price must be greater than zero with at most 2 decimal places."
+    },
+    {
+      "id": "insufficient-funds",
+      "category": "orders",
+      "question": "Why does it say there is not enough cash?",
+      "keywords": ["not enough cash", "insufficient funds", "ord-400", "can't afford", "insufficient balance"],
+      "answer": "The buy order costs more than your available cash. Deposit more on Manage funds, or lower the quantity or price."
+    },
+    {
+      "id": "not-enough-holdings",
+      "category": "orders",
+      "question": "Why can't I sell a stock?",
+      "keywords": ["can't sell", "not enough holdings", "ord-409", "sell failed", "short sell"],
+      "answer": "You can only sell shares you own; short selling isn't supported. The same error appears if the exact same order was already submitted, which protects you from accidental double orders."
+    },
+    {
+      "id": "stock-chart",
+      "category": "orders",
+      "question": "How do I read the stock chart?",
+      "keywords": ["chart", "candlestick", "candles", "price chart", "graph", "1m", "3m", "6m", "1y"],
+      "answer": "When you select a stock on Place order, a daily candlestick chart appears. Green candles closed higher than they opened, red ones lower. Switch the range with 1M, 3M, 6M or 1Y, and hover a candle to see its prices."
+    },
+    {
+      "id": "which-stocks",
+      "category": "orders",
+      "question": "Which stocks can I trade?",
+      "keywords": ["which stocks", "instruments", "symbols", "available stocks", "catalog", "tradable", "ins-404"],
+      "answer": "Any instrument in the platform's catalogue. Search by company name or symbol on Place order or Watchlist. If a symbol can't be traded you'll see 'The instrument cannot be traded'."
+    },
+    {
+      "id": "positions-vs-holdings",
+      "category": "portfolio",
+      "question": "What is the difference between positions and holdings?",
+      "keywords": ["positions", "holdings", "difference", "settlement", "settled", "unsettled", "demat"],
+      "answer": "A filled buy appears first under Positions (unsettled). About 15 seconds later it settles and moves to Holdings. Both are valued at the live price with your average cost and unrealised P&L."
+    },
+    {
+      "id": "dashboard",
+      "category": "portfolio",
+      "question": "What does the dashboard show?",
+      "keywords": ["dashboard", "home", "overview", "summary", "at a glance"],
+      "answer": "Your account at a glance: available cash, holdings value, total portfolio value, unrealised P&L, your open positions, your settled holdings and a chart of how your holdings are allocated by stock.",
+      "link": { "label": "Open Dashboard", "route": "/dashboard" }
+    },
+    {
+      "id": "portfolio-page",
+      "category": "portfolio",
+      "question": "What is on the Portfolio page?",
+      "keywords": ["portfolio", "portfolio page", "total value", "value over time", "net worth"],
+      "answer": "What you hold, what it's worth now and what you've made or lost: total value, cash, cost basis, realised and unrealised P&L, profit and loss by instrument, and a value-over-time chart you can filter by date.",
+      "link": { "label": "Open Portfolio", "route": "/portfolio" }
+    },
+    {
+      "id": "pnl",
+      "category": "portfolio",
+      "question": "What is realised vs unrealised P&L?",
+      "keywords": ["pnl", "p&l", "profit", "loss", "realised", "realized", "unrealised", "unrealized", "gain"],
+      "answer": "Realised P&L is profit or loss locked in by selling. Unrealised P&L is the paper gain or loss on shares you still hold, at the live price versus your average cost. Total P&L is the two added together."
+    },
+    {
+      "id": "avg-cost",
+      "category": "portfolio",
+      "question": "How is average cost calculated?",
+      "keywords": ["average cost", "avg cost", "cost basis", "average price", "buy price"],
+      "answer": "Average cost is what you paid per share across all your buys of that stock, weighted by quantity. Cost basis is average cost times quantity."
+    },
+    {
+      "id": "price-unavailable",
+      "category": "portfolio",
+      "question": "Why does it say prices are unavailable?",
+      "keywords": ["prices unavailable", "mkt-503", "no price", "price missing", "delayed price", "could not be priced"],
+      "answer": "The live market data feed didn't respond. Values fall back to the latest saved price, and a marked price is delayed or missing. Try again shortly."
+    },
+    {
+      "id": "watchlist",
+      "category": "watchlist",
+      "question": "How do watchlists work?",
+      "keywords": ["watchlist", "watch list", "track stocks", "follow stock", "favourites", "favorites"],
+      "answer": "Watchlists let you track stocks you care about, grouped into lists. You start with a default list. Search by company name or symbol to add a stock, and remove it with its remove button. From a stock you can jump to Place order or set a price alert.",
+      "link": { "label": "Open Watchlist", "route": "/watchlist" }
+    },
+    {
+      "id": "watchlist-create",
+      "category": "watchlist",
+      "question": "How do I create or delete a watchlist?",
+      "keywords": ["create watchlist", "new watchlist", "delete watchlist", "remove watchlist", "rename watchlist", "multiple watchlists"],
+      "answer": "Press Create Watchlist, enter a name (up to 60 characters) and press Create. Two lists can't share a name. To delete one, select it, press Delete and then Confirm delete. The default list can't be deleted."
+    },
+    {
+      "id": "watchlist-default",
+      "category": "watchlist",
+      "question": "What is in the default watchlist?",
+      "keywords": ["default watchlist", "default list", "seeded", "preloaded", "starter stocks"],
+      "answer": "Every account gets a list named Default, filled with AAPL, MSFT, GOOGL, AMZN, TSLA, NVDA, META and NFLX. You can add and remove stocks in it like any other list, but the list itself can't be deleted.",
+      "link": { "label": "Open Watchlist", "route": "/watchlist" }
+    },
+    {
+      "id": "watchlist-add-stock",
+      "category": "watchlist",
+      "question": "How do I add a stock to a watchlist?",
+      "keywords": ["add stock", "add to watchlist", "add a stock", "search stocks", "already in watchlist"],
+      "answer": "Select the list from the tabs at the top, type a company name or symbol in Search stocks (for example Apple or AAPL), and press Add next to the stock. A stock that is already in the list shows \"Already in watchlist\", because a list can't hold the same stock twice.",
+      "link": { "label": "Open Watchlist", "route": "/watchlist" }
+    },
+    {
+      "id": "watchlist-remove-stock",
+      "category": "watchlist",
+      "question": "How do I remove a stock from a watchlist?",
+      "keywords": ["remove stock", "remove from watchlist", "delete stock", "take off watchlist"],
+      "answer": "In the \"Stocks in this watchlist\" table, press the remove button (the red icon) at the end of the stock's row. It is removed from that list only.",
+      "link": { "label": "Open Watchlist", "route": "/watchlist" }
+    },
+    {
+      "id": "watchlist-switch",
+      "category": "watchlist",
+      "question": "How do I switch between watchlists?",
+      "keywords": ["switch watchlist", "tabs", "other watchlist", "change list", "select watchlist"],
+      "answer": "Each watchlist is a tab at the top of the Watchlist page, with the number of stocks it holds. Click a tab to show that list; searching and adding always apply to the selected list.",
+      "link": { "label": "Open Watchlist", "route": "/watchlist" }
+    },
+    {
+      "id": "watchlist-rename",
+      "category": "watchlist",
+      "question": "Can I rename a watchlist?",
+      "keywords": ["rename", "rename watchlist", "change watchlist name", "edit watchlist name"],
+      "answer": "Not at the moment. Create a new list with the name you want, add the stocks to it, then delete the old one.",
+      "link": { "label": "Open Watchlist", "route": "/watchlist" }
+    },
+    {
+      "id": "watchlist-name-taken",
+      "category": "watchlist",
+      "question": "Why can't I create a watchlist with that name?",
+      "keywords": ["name taken", "name already exists", "duplicate name", "watchlist name error", "same name"],
+      "answer": "Each of your watchlists needs a different name, the name can't be empty, and it can be at most 60 characters."
+    },
+    {
+      "id": "watchlist-trade",
+      "category": "watchlist",
+      "question": "Can I trade or set an alert from my watchlist?",
+      "keywords": ["trade from watchlist", "buy from watchlist", "watchlist order", "watchlist alert", "bell icon"],
+      "answer": "Yes. Click a stock's symbol or its trade button to open Place order with that stock already filled in. The bell icon on the row opens Price alerts for that stock.",
+      "link": { "label": "Open Watchlist", "route": "/watchlist" }
+    },
+    {
+      "id": "watchlist-prices",
+      "category": "watchlist",
+      "question": "Are watchlist prices live?",
+      "keywords": ["live prices", "watchlist price", "real time", "price update", "stale price"],
+      "answer": "Yes. Prices come from the live market data feed and are refreshed as new quotes arrive. They aren't stored, so if the feed is down you may see the last known price or none."
+    },
+    {
+      "id": "price-alerts",
+      "category": "alerts",
+      "question": "How do I set a price alert?",
+      "keywords": ["price alert", "alert", "notify me", "set alert", "target price", "alert me"],
+      "answer": "Open Price alerts, pick a stock, choose 'Rises to or above' or 'Falls to or below' and enter a target price. You'll be notified the first time the price reaches the target.",
+      "link": { "label": "Open Price alerts", "route": "/price-alerts" }
+    },
+    {
+      "id": "alert-behaviour",
+      "category": "alerts",
+      "question": "How many times does an alert fire?",
+      "keywords": ["alert fire", "triggered", "repeat alert", "alert once", "cancel alert", "alert status"],
+      "answer": "Once. When the price reaches your target the alert becomes TRIGGERED and you get a notification. If the price already meets the target when you create it, it fires on the next price update. ACTIVE alerts can be cancelled from the My alerts list."
+    },
+    {
+      "id": "alert-price-used",
+      "category": "alerts",
+      "question": "Which price does a price alert watch?",
+      "keywords": ["alert price", "last traded price", "which price alert", "alert checks"],
+      "answer": "The last traded price, checked on every market data update. (Strategies are different: they watch the ask for buys and the bid for sells.)"
+    },
+    {
+      "id": "alert-notify",
+      "category": "alerts",
+      "question": "How am I notified when an alert triggers?",
+      "keywords": ["alert notification", "notified", "alert email", "how notified", "alert triggers"],
+      "answer": "You get a \"Price alert\" notification in the app, which pops up at the top right and stays in your Notifications inbox. If you turned on Email in Settings, it is also emailed to you.",
+      "link": { "label": "Open Settings", "route": "/settings" }
+    },
+    {
+      "id": "alert-vs-strategy",
+      "category": "alerts",
+      "question": "What is the difference between a price alert and a strategy?",
+      "keywords": ["alert vs strategy", "alert or strategy", "alert and strategy", "difference alert strategy"],
+      "answer": "A price alert only tells you the price was reached; you decide what to do. A strategy acts for you: it places a market order automatically when the price reaches your target."
+    },
+    {
+      "id": "alert-edit",
+      "category": "alerts",
+      "question": "Can I change a price alert?",
+      "keywords": ["edit alert", "change alert", "modify alert", "update alert"],
+      "answer": "Alerts can't be edited. Cancel the ACTIVE alert in My alerts and create a new one with the target you want.",
+      "link": { "label": "Open Price alerts", "route": "/price-alerts" }
+    },
+    {
+      "id": "alert-history",
+      "category": "alerts",
+      "question": "Where can I see my triggered alerts?",
+      "keywords": ["triggered alerts", "alert history", "my alerts", "past alerts", "active alerts"],
+      "answer": "The My alerts list on Price alerts shows every alert with its status. Triggered ones show the price that set them off and when. The header shows how many are still active.",
+      "link": { "label": "Open Price alerts", "route": "/price-alerts" }
+    },
+    {
+      "id": "alert-not-fired",
+      "category": "alerts",
+      "question": "Why didn't my price alert fire?",
+      "keywords": ["alert didn't fire", "alert not triggered", "alert not working", "no alert", "missed alert", "never triggered", "never fired", "alert never"],
+      "answer": "An alert fires only when the last traded price actually reaches your target: at or above for \"Rises to\", at or below for \"Falls to\". A price that came close isn't enough. Check that the alert is still ACTIVE in My alerts. If sending the notification fails, the alert stays ACTIVE and tries again on the next update.",
+      "link": { "label": "Open Price alerts", "route": "/price-alerts" }
+    },
+    {
+      "id": "alert-multiple",
+      "category": "alerts",
+      "question": "Can I set more than one alert on a stock?",
+      "keywords": ["multiple alerts", "several alerts", "many alerts", "two alerts", "alert limit"],
+      "answer": "Yes. You can set as many as you like, for example one for a rise and one for a fall. Each one fires once on its own."
+    },
+    {
+      "id": "alert-current-price",
+      "category": "alerts",
+      "question": "How do I know what target to choose for an alert?",
+      "keywords": ["current price", "choose target", "pick target", "what target"],
+      "answer": "When you enter a symbol on the alert form it shows the current price. If your target is already met (for example \"rises to\" a price below today's), you're warned that the alert will fire on the next price update.",
+      "link": { "label": "Open Price alerts", "route": "/price-alerts" }
+    },
+    {
+      "id": "strategies",
+      "category": "strategies",
+      "question": "What are strategies?",
+      "keywords": ["strategy", "strategies", "automatic order", "auto trade", "take profit", "automate"],
+      "answer": "A strategy places a market order for you automatically when the live price reaches your target. A buy strategy fires when the ask falls to or below the target. A sell strategy fires when the bid rises to or above it.",
+      "link": { "label": "Open Strategies", "route": "/strategies" }
+    },
+    {
+      "id": "strategy-manage",
+      "category": "strategies",
+      "question": "How do I create or cancel a strategy?",
+      "keywords": ["create strategy", "add strategy", "cancel strategy", "strategy status"],
+      "answer": "On Strategies, choose Buy or Sell, a stock, a quantity and a target price, then press Add strategy. You can also start one from Place order with Add strategy. ACTIVE strategies can be cancelled; TRIGGERED and CANCELLED ones are final.",
+      "link": { "label": "Open Strategies", "route": "/strategies" }
+    },
+    {
+      "id": "stop-loss",
+      "category": "strategies",
+      "question": "Can I set a stop-loss?",
+      "keywords": ["stop loss", "stop-loss", "stoploss", "sell if price drops", "limit my loss", "protect downside"],
+      "answer": "Not as an automatic order. Sell strategies fire when the price rises to your target, which makes them a take-profit. For a falling price, set a \"Falls to or below\" price alert and sell yourself when it fires. The Advisor also suggests a stop-loss level for each holding.",
+      "link": { "label": "Open Price alerts", "route": "/price-alerts" }
+    },
+    {
+      "id": "strategy-vs-limit",
+      "category": "strategies",
+      "question": "What is the difference between a strategy and a limit order?",
+      "keywords": ["strategy vs limit", "strategy or limit", "strategy and limit order", "wait for price"],
+      "answer": "A limit order is checked once, about 15 seconds after you place it, and is rejected if the price isn't at your limit then. A strategy keeps waiting, for days if needed, until the price reaches your target, and then places a market order."
+    },
+    {
+      "id": "strategy-price-used",
+      "category": "strategies",
+      "question": "Which price does a strategy watch?",
+      "keywords": ["strategy price", "which price strategy", "ask price", "bid price", "strategy trigger price"],
+      "answer": "The price you would actually trade at: a buy strategy watches the ask (and fires when it falls to or below your target), a sell strategy watches the bid (and fires when it rises to or above). If the ask or bid is missing, the last traded price is used."
+    },
+    {
+      "id": "strategy-exact-price",
+      "category": "strategies",
+      "question": "Will my strategy fill exactly at my target price?",
+      "keywords": ["exact price", "slippage", "strategy fill price", "filled at target"],
+      "answer": "Not necessarily. When the target is reached, a market order is placed and it fills at the live ask or bid at that moment. That is usually at or near your target, but a fast-moving price can make it a little different."
+    },
+    {
+      "id": "strategy-no-cash",
+      "category": "strategies",
+      "question": "What happens if my strategy triggers but I don't have enough cash or shares?",
+      "keywords": ["strategy fails", "strategy not enough cash", "strategy insufficient", "reserve cash", "strategy error"],
+      "answer": "Creating a strategy doesn't set aside cash or shares. If the order is refused when the target is hit (for example not enough cash for a buy, or not enough shares for a sell), the strategy stays ACTIVE and tries again on the next price update that matches. Add funds or cancel the strategy.",
+      "link": { "label": "Manage funds", "route": "/funds" }
+    },
+    {
+      "id": "strategy-after-trigger",
+      "category": "strategies",
+      "question": "Where do I see the order a strategy placed?",
+      "keywords": ["strategy order", "strategy triggered", "after trigger", "strategy result"],
+      "answer": "The strategy's status changes to TRIGGERED, the market order appears on the Orders page, and you get an \"Order filled\" (or \"Order rejected\") notification.",
+      "link": { "label": "Open Orders", "route": "/orders/history" }
+    },
+    {
+      "id": "strategy-repeat",
+      "category": "strategies",
+      "question": "Does a strategy run more than once?",
+      "keywords": ["strategy once", "repeat strategy", "recurring", "run again", "reuse strategy"],
+      "answer": "No. A strategy places one order and becomes TRIGGERED, which is final. To do it again, add a new strategy.",
+      "link": { "label": "Open Strategies", "route": "/strategies" }
+    },
+    {
+      "id": "strategy-edit",
+      "category": "strategies",
+      "question": "Can I edit a strategy?",
+      "keywords": ["edit strategy", "change strategy", "modify strategy", "update strategy"],
+      "answer": "Strategies can't be edited. Cancel the ACTIVE one and add a new strategy with the quantity or target you want.",
+      "link": { "label": "Open Strategies", "route": "/strategies" }
+    },
+    {
+      "id": "strategy-already-met",
+      "category": "strategies",
+      "question": "What if the price is already past my strategy target?",
+      "keywords": ["already past", "already met", "fires immediately", "triggered immediately"],
+      "answer": "It fires on the next price update. For example, a buy strategy with a target above the current ask places its order almost straight away."
+    },
+    {
+      "id": "advisor",
+      "category": "advisor",
+      "question": "What does the Advisor do?",
+      "keywords": ["advisor", "advice", "recommendation", "suggest", "what should i buy", "analysis", "forecast"],
+      "answer": "The Advisor analyses your holdings and says what to do with each one over the next three months, and why. It combines technical analysis of daily prices, fundamentals, a three-month forecast simulation and a rebalance toward your target return.",
+      "link": { "label": "Open Advisor", "route": "/advisor" }
+    },
+    {
+      "id": "advisor-actions",
+      "category": "advisor",
+      "question": "What do the advisor actions mean?",
+      "keywords": ["buy more", "average down", "hold", "trim", "take profit", "exit", "advisor action"],
+      "answer": "Buy more: add to a holding that looks strong. Average down: buy more of a holding that is down but still looks good. Hold: keep it as it is. Trim: sell part of it. Take profit: sell some to lock in gains. Exit: sell it all. Open a holding to read the reasons."
+    },
+    {
+      "id": "advisor-target",
+      "category": "advisor",
+      "question": "What is the minimum 3-month return setting?",
+      "keywords": ["target return", "minimum return", "3 month return", "return target", "advisor setting"],
+      "answer": "It's the return you're aiming for over the next three months, from 1% to 30%. Changing it re-runs the advice. Refresh advice also re-reads your current holdings, for example after a trade fills."
+    },
+    {
+      "id": "advisor-disclaimer",
+      "category": "advisor",
+      "question": "Is the advisor's advice guaranteed?",
+      "keywords": ["guaranteed", "financial advice", "accurate", "trust advisor", "disclaimer", "adv-503"],
+      "answer": "No. These are model estimates, not financial advice. No model can guarantee a profit, and every chance shown is the model's estimate. If the advisor is temporarily unavailable, try again shortly."
+    },
+    {
+      "id": "advisor-quantity",
+      "category": "advisor",
+      "question": "How does the advisor decide how many shares to buy or sell?",
+      "keywords": ["how many shares", "advisor quantity", "shares to buy", "shares to sell", "size"],
+      "answer": "A suggested buy never lets one stock grow beyond 35% of your holdings, never spends more than half your cash, and never more than doubles the position. A trim sells the shares above that 35% limit, or about a third of the position. Exit and Take profit sell everything.",
+      "link": { "label": "Open Advisor", "route": "/advisor" }
+    },
+    {
+      "id": "advisor-concentration",
+      "category": "advisor",
+      "question": "Why does the advisor say my money is in too few stocks?",
+      "keywords": ["concentration", "too few stocks", "diversify", "diversification", "spread it out", "35%"],
+      "answer": "Holding most of your money in one or two stocks makes your portfolio swing with them. The advisor warns when you effectively hold fewer than about three stocks, flags any single stock above 35% of your holdings, and may suggest stocks to add to spread the risk.",
+      "link": { "label": "Open Advisor", "route": "/advisor" }
+    },
+    {
+      "id": "advisor-suggests-new",
+      "category": "advisor",
+      "question": "Why does the advisor suggest stocks I don't own?",
+      "keywords": ["suggest new stock", "stocks i don't own", "consider adding", "new stocks", "rebalance"],
+      "answer": "As part of rebalancing, it looks at stocks you don't hold that score well (55 or more out of 100) and suggests adding them where they would make the portfolio steadier for the return you're aiming for."
+    },
+    {
+      "id": "advisor-stop-loss",
+      "category": "advisor",
+      "question": "What is the stop-loss level in the advice?",
+      "keywords": ["advisor stop loss", "stop-loss level", "suggested stop", "atr"],
+      "answer": "It is a suggested price at which you might sell to limit a loss, usually two days' typical price swing below today's price. When you're in profit it moves up to protect your gains. It is only a suggestion; nothing is sold automatically."
+    },
+    {
+      "id": "advisor-score",
+      "category": "advisor",
+      "question": "How does the advisor score a stock?",
+      "keywords": ["advisor score", "score", "composite", "fundamentals", "technical analysis", "rsi", "macd", "how does advisor work"],
+      "answer": "Each stock gets a score out of 100: 40% fundamentals (value, growth, quality), 35% technical analysis of a year of daily prices (trend, RSI, MACD and more) and 25% risk. 70 or more reads as strong, 55 to 70 solid, 40 to 55 mixed, and under 40 weak."
+    },
+    {
+      "id": "advisor-chance",
+      "category": "advisor",
+      "question": "What does the chance of making at least X% mean?",
+      "keywords": ["chance", "probability", "percent chance", "monte carlo", "simulation", "likelihood", "advice probability", "probability in the advice"],
+      "answer": "The advisor simulates 4,000 possible price paths for the next three months (63 trading days) and counts how many reach your minimum return. It's the model's estimate, not a promise; real markets can do worse than any model expects."
+    },
+    {
+      "id": "advisor-which-stocks",
+      "category": "advisor",
+      "question": "Which stocks can the advisor analyse?",
+      "keywords": ["not analysed", "could not analyse", "no price history", "advisor stocks", "supported stocks"],
+      "answer": "Those with a saved year of daily prices: AAPL, MSFT, GOOGL, AMZN, TSLA, NVDA, META and NFLX. Any other holding is listed as not analysed."
+    },
+    {
+      "id": "advisor-empty",
+      "category": "advisor",
+      "question": "Why does the advisor say there is nothing to analyse?",
+      "keywords": ["nothing to analyse", "no holdings advisor", "advisor empty", "advisor blank"],
+      "answer": "The advisor works on your holdings. If you have none yet, or a fresh buy hasn't settled (about 15 seconds), there is nothing to analyse. Press Refresh advice once your holdings appear.",
+      "link": { "label": "Open Holdings", "route": "/holdings" }
+    },
+    {
+      "id": "advisor-trades",
+      "category": "advisor",
+      "question": "Does the advisor place trades for me?",
+      "keywords": ["advisor trade", "auto invest", "automatic advice", "follow advice", "act on advice", "automatically", "on my behalf", "advisor buy for me"],
+      "answer": "No. It only suggests. To act on a suggestion, use Place order (the button is at the top of the Advisor page), then press Refresh advice to see the updated advice.",
+      "link": { "label": "Place order", "route": "/orders/new" }
+    },
+    {
+      "id": "advisor-fees",
+      "category": "advisor",
+      "question": "Does the advice include taxes or fees?",
+      "keywords": ["tax", "taxes", "fees", "commission", "charges"],
+      "answer": "No. The advice and its forecasts leave out taxes and fees."
+    },
+    {
+      "id": "notifications",
+      "category": "notifications",
+      "question": "How do notifications work?",
+      "keywords": ["notifications", "notification", "inbox", "bell", "toast", "popup", "order filled notification"],
+      "answer": "You're notified when an order fills, is rejected or is cancelled, and when a price alert triggers. New ones pop up at the top right; click one to open the inbox. The bell in the top bar opens the full list, newest first. The app checks for new ones every 10 seconds, and every 2 seconds just after you place or change an order.",
+      "link": { "label": "Open Notifications", "route": "/notifications" }
+    },
+    {
+      "id": "email-alerts",
+      "category": "notifications",
+      "question": "Can I get notifications by email?",
+      "keywords": ["email alerts", "email notifications", "sms", "text message", "alert channel", "push"],
+      "answer": "Yes. In-app notifications are always on. Go to Settings and turn on Email to also receive them at the email address on your account. SMS is not offered.",
+      "link": { "label": "Open Settings", "route": "/settings" }
+    },
+    {
+      "id": "settings",
+      "category": "notifications",
+      "question": "What can I change in Settings?",
+      "keywords": ["settings", "preferences", "default account", "contact details", "profile", "change email"],
+      "answer": "Settings has your default account (the one the app opens on) and whether alerts also go to email. Your email and phone are shown for reference; they can't be edited there.",
+      "link": { "label": "Open Settings", "route": "/settings" }
+    },
+    {
+      "id": "account-emails",
+      "category": "notifications",
+      "question": "What emails will I receive?",
+      "keywords": ["emails", "welcome email", "kyc email", "what emails", "mail"],
+      "answer": "A welcome email when you register, emails when you submit your verification and when it's approved or rejected, password reset and registration codes, an email when an administrator changes your account status, and, if you opt in, your alert notifications."
+    },
+    {
+      "id": "admin-login",
+      "category": "admin",
+      "question": "How do administrators sign in?",
+      "keywords": ["admin", "administrator", "admin login", "admin sign in"],
+      "answer": "Administrators use the separate admin sign-in page and land on the Admin overview. Customer accounts can't use it.",
+      "link": { "label": "Admin sign in", "route": "/admin-login" }
+    },
+    {
+      "id": "admin-kyc",
+      "category": "admin",
+      "question": "How do administrators review KYC?",
+      "keywords": ["review kyc", "approve kyc", "reject kyc", "kyc review", "pending kyc", "review queue"],
+      "answer": "Admin overview shows how many submissions are waiting. The KYC review page lists each pending request with date of birth, document type and number. Approve it, or reject it with a reason that is emailed to the customer."
+    },
+    {
+      "id": "admin-customers",
+      "category": "admin",
+      "question": "How do administrators manage customer accounts?",
+      "keywords": ["customers", "manage customers", "suspend account", "block account", "close account", "change status"],
+      "answer": "On Customers, search by name, username or account number and filter by status. Open an account to see its cash, orders and status history. Change the status to Active, Suspended, Blocked or Closed with a reason; the reason is emailed to the customer word for word. Closing is permanent and needs an extra confirmation."
+    },
+    {
+      "id": "admin-health",
+      "category": "admin",
+      "question": "What is the Service health page?",
+      "keywords": ["service health", "health", "status page", "uptime", "services down", "monitoring"],
+      "answer": "It lists every service the platform depends on with its status and response time. It re-checks every 30 seconds while the tab is open."
+    },
+    {
+      "id": "error-codes",
+      "category": "errors",
+      "question": "What do the error codes mean?",
+      "keywords": ["error", "error code", "acc-404", "acc-403", "ins-404", "ord-400", "ord-409", "val-422", "auth-401", "kyc-404", "kyc-409", "doc-409", "phone-409", "auth-409", "mkt-503", "adv-503"],
+      "answer": "ORD-400: not enough cash. ORD-409: not enough holdings, or a duplicate order. INS-404: instrument can't be traded. ACC-403: account not active. ACC-404: account not found. AUTH-401: session expired or sign-in refused. AUTH-409: username taken. PHONE-409: phone already registered. DOC-409: document already registered. KYC-404: no verification on file. KYC-409: verification already submitted. VAL-422: a field isn't acceptable. MKT-503: prices unavailable. ADV-503: advisor unavailable."
+    },
+    {
+      "id": "cant-connect",
+      "category": "errors",
+      "question": "It says unable to connect to the service. What should I do?",
+      "keywords": ["unable to connect", "network error", "connection", "offline", "server down", "not loading"],
+      "answer": "The app couldn't reach the server. Check your internet connection and try again. If it keeps happening, a platform service may be down."
+    },
+    {
+      "id": "security",
+      "category": "platform",
+      "question": "Is my data secure?",
+      "keywords": ["secure", "security", "safe", "privacy", "encryption", "data"],
+      "answer": "Passwords are hashed, your email is stored encrypted, the sign-in token is kept only in memory, and the refresh token sits in a secure HttpOnly cookie that's rotated on every use. Repeated failed sign-ins are throttled."
+    },
+    {
+      "id": "architecture",
+      "category": "platform",
+      "question": "How is S.W.A.G built?",
+      "keywords": ["architecture", "tech stack", "built with", "services", "microservices", "backend", "frontend", "kafka"],
+      "answer": "An Angular web app talks to two backends: the auth service (Node.js/NestJS) for registration, sign-in, OTPs and KYC, and the trade API (Spring Boot) for accounts, orders, portfolio, watchlists, alerts and strategies. Orders go through Kafka to the executor service, which fills them against live quotes and settles holdings. The Advisor's analysis is a Python program run by the trade API. Data is stored in PostgreSQL."
+    }
+  ]
+}

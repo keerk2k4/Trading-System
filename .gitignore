@@ -1,15 +1,5 @@
-# Python environments
-.venv/
-.env
-# Python generated files
+Application/docs/sprint/order-lifecycle-and-settlement.md
+
+# Python bytecode caches
 __pycache__/
 *.py[cod]
-
-# Packaging metadata
-*.egg-info/
-
-# Test cache
-.pytest_cache/
-
-# ETL demo output
-dummy_output.json

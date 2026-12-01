@@ -1,0 +1,6 @@
+# Build context is Application: send only what the executor-service image needs.
+*
+!Services/shared-libs/domain-engine/pom.xml
+!Services/shared-libs/domain-engine/src
+!Services/executor-service/pom.xml
+!Services/executor-service/src

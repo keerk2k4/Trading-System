@@ -1,0 +1,103 @@
+# ==============================================================================
+# Shared application configuration (ConfigMap etp-shared-config)
+# Mounted at /config/application.yml in auth / order / executor (SHARED_CONFIG).
+#
+# Every value is a placeholder for an environment variable from config.env
+# (ConfigMap etp-config) or secrets.env (Secret etp-secrets) - no secret values
+# live in this file. The services read those environment variables directly;
+# this file is a single map of what each service uses.
+# ==============================================================================
+
+# Frontend (browser origin allowed by CORS in auth-service and order-service)
+frontend:
+  url: ${FRONTEND_URL}
+  ui_origin: ${UI_ORIGIN}
+
+# Microservices - public AWS load balancer URLs (ConfigMap etp-urls, k8s/overlays/four-lb/urls.env)
+services:
+  auth:
+    name: auth-service
+    url: ${AUTH_SERVICE_URL}
+    port: ${AUTH_SERVICE_PORT:3000}
+  order:
+    name: order-service
+    url: ${ORDER_SERVICE_URL}
+    port: ${ORDER_SERVICE_PORT:8081}
+  executor:
+    name: executor-service
+    url: ${EXECUTOR_SERVICE_URL}
+    port: ${EXECUTOR_SERVICE_PORT:8082}
+
+# Database (AWS RDS PostgreSQL)
+database:
+  type: postgresql
+  host: ${DB_HOST}
+  port: ${DB_PORT:5432}
+  name: ${DB_NAME:postgres}
+  user: ${DB_USER:postgres}
+  password: ${DB_PASSWORD}            # secrets.env
+  jdbc_url: ${DB_URL}                 # order-service, executor-service
+  jdbc_username: ${DB_USERNAME:postgres}
+  auth_url: ${AUTH_DB_URL}            # auth-service (secrets.env - contains the password)
+
+# Kafka (StatefulSet in kafka.yaml)
+kafka:
+  bootstrap_servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka:29092}
+  consumer_group: ${KAFKA_CONSUMER_GROUP:trade-executor-group}
+  topics:
+    user_registrations: ${USER_REGISTERED_TOPIC:user-registrations}
+    orders: orders
+    trade_events: trade-events
+    market_data: market-data
+
+# JWT & security (auth-service issues, order-service verifies)
+jwt:
+  secret: ${JWT_SECRET}               # secrets.env
+  issuer: ${JWT_ISSUER:auth-service}
+  access_token_expiry_seconds: ${JWT_ACCESS_TOKEN_EXPIRY_SECONDS:900}
+  refresh_token_expiry_seconds: ${JWT_REFRESH_TOKEN_EXPIRY_SECONDS:604800}
+  internal_access_token_expiry_seconds: ${JWT_INTERNAL_ACCESS_TOKEN_EXPIRY_SECONDS:60}
+  token_lookup_secret: ${TOKEN_LOOKUP_SECRET}     # secrets.env
+  field_encryption_key: ${FIELD_ENCRYPTION_KEY}   # secrets.env
+
+# Email (auth-service, SMTP)
+mail:
+  host: ${SMTP_HOST:smtp.gmail.com}
+  port: ${SMTP_PORT:465}
+  secure: ${SMTP_SECURE:true}
+  user: ${SMTP_USER}                  # secrets.env
+  password: ${SMTP_PASS}              # secrets.env
+  from: ${MAIL_FROM}
+
+# Market data (executor-service polls Fauxnance)
+fauxnance:
+  base_url: ${FAUXNANCE_BASE_URL:https://y4t9nq2bqf.execute-api.eu-west-2.amazonaws.com/v1}
+  api_key: ${FAUXNANCE_API_KEY}       # secrets.env
+  retry:
+    max_attempts: ${FAUXNANCE_RETRY_MAX_ATTEMPTS:3}
+    delay_ms: ${FAUXNANCE_RETRY_DELAY_MS:500}
+
+poller:
+  interval_ms: ${POLL_INTERVAL_SECONDS}   # read as milliseconds by executor-service
+
+# Order execution, dead-letter handling and settlement (executor-service)
+execution:
+  limit_delay_ms: ${APP_EXECUTION_LIMIT_DELAY_MS:15000}
+
+dlt:
+  max_retries: ${APP_DLT_MAX_RETRIES:3}
+  initial_backoff_ms: ${APP_DLT_INITIAL_BACKOFF_MS:100}
+  backoff_multiplier: ${APP_DLT_BACKOFF_MULTIPLIER:2.0}
+  max_backoff_ms: ${APP_DLT_MAX_BACKOFF_MS:30000}
+
+settlement:
+  holdings_delay_ms: ${APP_SETTLEMENT_HOLDINGS_DELAY_MS:15000}
+  retries: ${APP_SETTLEMENT_RETRIES:3}
+  sweep_interval_ms: ${APP_SETTLEMENT_SWEEP_INTERVAL_MS:10000}
+
+# Portfolio advisor (Python subprocess run by order-service)
+advisor:
+  python: ${ADVISOR_PYTHON:python3}
+  source_dir: ${ADVISOR_SOURCE_DIR}
+  candles_dir: ${ADVISOR_CANDLES_DIR}
+  timeout: ${ADVISOR_TIMEOUT:PT20S}

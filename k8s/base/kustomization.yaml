@@ -1,0 +1,53 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespace.yaml
+  - storageclass.yaml
+  - kafka.yaml
+  - kafka-topics-job.yaml
+  - auth-service.yaml
+  - order-service.yaml
+  - executor-service.yaml
+  - frontend.yaml
+configMapGenerator:
+  - name: etp-config
+    envs: [config.env]
+  - name: etp-shared-config            # the project's Config/application.yml (copy it into base/generated/ first - guide step 7.2)
+    files: [application.yml=generated/application.yml]
+  - name: etp-frontend-resolver        # points the frontend's nginx at kube-dns instead of Docker's DNS
+    files: [30-k8s-resolver.sh=frontend-resolver.sh]
+  - name: etp-advisor-code             # copy of Services/advisor-service/src/advisor_service (order-service runs it)
+    files:
+      - generated/advisor_service/__init__.py
+      - generated/advisor_service/__main__.py
+      - generated/advisor_service/advisor.py
+      - generated/advisor_service/advisor_math.py
+      - generated/advisor_service/candles.py
+      - generated/advisor_service/cli.py
+      - generated/advisor_service/fundamentals.py
+  - name: etp-advisor-candles          # copy of Frontend/frontend-app/public/candles
+    files:
+      - generated/candles/AAPL.json
+      - generated/candles/AMZN.json
+      - generated/candles/GOOGL.json
+      - generated/candles/META.json
+      - generated/candles/MSFT.json
+      - generated/candles/NFLX.json
+      - generated/candles/NVDA.json
+      - generated/candles/TSLA.json
+secretGenerator:
+  - name: etp-secrets
+    envs: [secrets.env]                # your secrets (copy of k8s/secrets.env)
+images:
+  - name: etp-auth-service
+    newName: 825215731576.dkr.ecr.ap-south-1.amazonaws.com/etp-auth-service
+    newTag: latest
+  - name: etp-order-service
+    newName: 825215731576.dkr.ecr.ap-south-1.amazonaws.com/etp-order-service
+    newTag: latest
+  - name: etp-executor-service
+    newName: 825215731576.dkr.ecr.ap-south-1.amazonaws.com/etp-executor-service
+    newTag: latest
+  - name: etp-frontend
+    newName: 825215731576.dkr.ecr.ap-south-1.amazonaws.com/etp-frontend
+    newTag: latest

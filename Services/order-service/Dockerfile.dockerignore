@@ -1,0 +1,10 @@
+# Build context is Application: send only what the order-service image needs.
+*
+!Services/shared-libs/domain-engine/pom.xml
+!Services/shared-libs/domain-engine/src
+!Services/order-service/pom.xml
+!Services/order-service/src
+!Services/advisor-service/src
+!Frontend/frontend-app/public/candles
+**/__pycache__
+**/*.pyc
